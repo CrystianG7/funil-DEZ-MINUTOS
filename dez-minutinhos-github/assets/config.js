@@ -7,6 +7,6 @@ window.CONFIG = {
   metaPixelId: "",         // só os números do pixel
   email: "suportedezminutinhos@gmail.com",               // e-mail de suporte
   empresa: "",             // nome ou razão social
-  documento: "",           // CNPJ ou CPF
+  documento: "CNPJ 37.177.905/0001-41",           // CNPJ ou CPF
   endereco: ""             // endereço de contato
 };

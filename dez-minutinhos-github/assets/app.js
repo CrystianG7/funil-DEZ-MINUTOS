@@ -16,7 +16,16 @@ $$("[data-plano]").forEach(a => {
   else { const x = new URLSearchParams(q); x.set("plano", a.dataset.plano); a.href = "checkout.html?" + x; }
   a.addEventListener("click", () => evento("InitiateCheckout", { value: valor, currency: "BRL", content_name: a.dataset.plano }));
 });
-$$("[data-dado]").forEach(e => { const v = C[e.dataset.dado]; e.textContent = v || "a preencher"; });
+// dados da empresa: o que estiver vazio no config.js some junto com o rótulo
+const vazio = k => !String(C[k] || "").trim();
+$$("[data-dado]").forEach(e => { e.textContent = String(C[e.dataset.dado] || "").trim(); });
+$$("[data-item]").forEach(e => { if (vazio(e.dataset.item)) e.remove(); });
+$$("[data-lista]").forEach(l => {
+  const itens = [...l.children];
+  itens.forEach((e, i) => { if (i) e.before(l.dataset.lista); });
+  if (!itens.length) (l.closest("[data-grupo]") || l).remove();
+  else if (l.dataset.fim) l.append(l.dataset.fim);
+});
 // pixel: só carrega depois do aceite (LGPD)
 const id = String(C.metaPixelId || "").replace(/\D/g, "");
 const ler = () => { try { return localStorage.getItem("cookies"); } catch { return null; } };
