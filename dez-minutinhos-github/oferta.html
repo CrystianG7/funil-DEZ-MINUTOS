@@ -8,47 +8,48 @@
 <body class="pg" data-pagina="oferta">
 <style>
 body{overflow-x:hidden}
-.faixa{background:var(--red);color:#fff;padding:9px 16px;text-align:center;font-weight:700;font-size:15px;line-height:1.35}.faixa p{margin:auto;max-width:none}
+.faixa{background:var(--ink);color:var(--yel);padding:9px 16px;text-align:center;font-weight:700;font-size:15px;line-height:1.35}.faixa p{margin:auto;max-width:none}
 .abre{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:18px 20px 22px}
 .abre h1{font-size:clamp(33px,9.4vw,56px);line-height:1.04}.abre .lead{font-size:18px;line-height:1.4;max-width:30ch}
 .abre{overflow:hidden}
 .leque{--h:min(34vh,300px,56vw);display:flex;justify-content:center;align-items:flex-end;height:var(--h);margin:4px 0 calc(var(--h)*.12 + 14px)}
 .leque img{height:var(--h);width:calc(var(--h)*.7066);flex:none}.leque img:nth-child(1){margin-right:calc(var(--h)*-.28);transform:rotate(-9deg) translateY(5%)}.leque img:nth-child(2){position:relative;z-index:1}.leque img:nth-child(3){margin-left:calc(var(--h)*-.28);transform:rotate(9deg) translateY(5%)}
-.abre .btn{width:100%;max-width:420px}.abre .peq{font-size:15px}
+.abre{background:var(--red);color:#fff}.abre :focus-visible{outline-color:#fff}.abre .btn{width:100%;max-width:420px;background:var(--yel);color:var(--ink)}.abre .btn:hover{background:#ffd95c}.abre .peq{font-size:15px}
 .dor{background:var(--ink);color:#fff}.dor .lead{margin-top:16px}
-.tres{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}.tres li{background:#fff;color:var(--ink);border-radius:20px;padding:16px 18px;display:grid;grid-template-columns:44px 1fr;gap:2px 14px;align-items:center}.tres svg{grid-row:1/3;width:44px;height:44px}.tres h3{font-size:22px}.tres p{font-size:17px;line-height:1.4}
+.chama{margin-top:26px;color:var(--yel);font:600 24px/1.2 var(--tit)}.tres{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}.tres li{background:#fff;color:var(--ink);border-radius:20px;padding:16px 18px;display:grid;grid-template-columns:44px 1fr;gap:2px 14px;align-items:center}.tres svg{grid-row:1/3;width:44px;height:44px}.tres h3{font-size:22px}.tres p{font-size:17px;line-height:1.4}
 .fita{display:grid;grid-auto-flow:column;grid-auto-columns:min(72%,280px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:26px -20px 0;padding:4px 20px 26px;scroll-padding-inline:20px;overscroll-behavior-x:contain}
 .fita figure{margin:0;scroll-snap-align:start}.fita h3{margin:16px 0 2px;font-size:22px}.fita p{font-size:17px;line-height:1.4}
 .kits .lead{margin-top:12px}.plano{display:flex;flex-direction:column;gap:12px;margin-top:24px;padding:22px 20px;border:3px solid var(--ink);border-radius:24px;background:#fff}.plano.top{background:var(--yel)}
 .selo{align-self:flex-start;background:var(--ink);color:#fff;border-radius:99px;padding:3px 14px;font-size:15px;font-weight:700}
 .preco{font:600 52px/1 var(--tit)}.preco small{font-size:.45em}.mini{display:flex;gap:10px}.mini img{width:31%}
 .plano ul{margin:0;padding:0;list-style:none}.plano li{padding:7px 0 7px 30px;line-height:1.4;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 11l5 5L17 4' fill='none' stroke='%230b7577' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 0 11px/19px no-repeat}
-.plano .btn,.fim .btn{width:100%}
+.plano .btn{width:100%}
 .dep{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px}.dep li{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:18px}.dep b{display:block;margin-top:10px;font-size:16px}
 .gratis{display:grid;gap:18px}.gratis img{width:min(78%,300px);margin:auto;transform:rotate(-2deg)}.gratis a.link{font-weight:800;font-size:19px;padding:10px 0;justify-self:start}
 .passos{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:18px;counter-reset:p}.passos li{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:start;counter-increment:p}.passos li::before{content:counter(p);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;font:600 24px/1 var(--tit)}.passos p{padding-top:6px}
 .gar{text-align:left}.gar p{margin-top:12px}
 details{border-bottom:2px solid var(--ink)}summary{padding:18px 40px 18px 0;font:600 20px/1.3 var(--tit);cursor:pointer;list-style:none;position:relative}summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:28px}details[open] summary::after{content:"–"}details p{padding:0 0 18px}
-.duv .lista{margin-top:16px}.fim{margin-top:30px}
+.duv .lista{margin-top:16px}.fecha{background:#164a5c;color:#fff;text-align:center}.fecha p{margin:14px auto 26px}.fecha .btn{width:100%;max-width:420px}.fecha :focus-visible{outline-color:#fff}
 .barra{position:fixed;z-index:5;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;box-shadow:0 -4px 20px #2a1e3530;transform:translateY(110%);transition:transform .25s;visibility:hidden}.barra.on{transform:none;visibility:visible}
 .barra b{font:600 17px/1.2 var(--tit)}.barra .btn{min-height:50px;padding:8px 18px;font-size:19px;box-shadow:0 4px 0 var(--ink);flex:none}
 .rodape{padding-bottom:110px}
 @media(min-width:760px){.tres{grid-template-columns:repeat(3,1fr)}.kits .grade{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}.gratis{grid-template-columns:1fr 1fr;align-items:center}}
 </style>
 
-<div class="faixa"><p>As férias começaram. É agora que o celular toma conta do dia.</p></div>
+<div class="faixa"><p>Férias: ou você coloca algo no lugar, ou o celular vence de novo.</p></div>
 
-<header class="yel abre" id="abre">
-<h1>Tirou o celular? Coloque um desafio no lugar.</h1>
-<p class="lead">Missões de foco de dez minutos, fora da tela, para crianças de 5 a 10 anos.</p>
+<header class="abre" id="abre">
+<h1>Tirou o celular? Começou o grito.</h1>
+<p class="lead">Só tirar não resolve. Coloque um desafio no lugar: missões de foco de dez minutos, para crianças de 5 a 10 anos.</p>
 <div class="leque"><img class="folha" src="img/labirinto.webp" alt="Missão de labirinto" width="744" height="1053"><img class="folha" src="img/sudoku.webp" alt="Missão de sudoku de formas" width="744" height="1053"><img class="folha" src="img/caca.webp" alt="Missão de caça ao símbolo" width="744" height="1053"></div>
-<a class="btn" href="#kits">Escolher o meu kit</a>
+<a class="btn" href="#kits">Quero virar esse jogo</a>
 <p class="peq">A partir de R$&nbsp;19,90 no Pix. Garantia de 7 dias.</p>
 </header>
 
 <section class="band dor" data-onda="#ffffff">
-<h2>Você tira. Ele reclama. Você cansa e devolve.</h2>
-<p class="lead">E nas férias isso acontece o dia inteiro. Não é falta de pulso, mãe. O celular ganha porque ali a criança sabe o que fazer, vê quanto falta e sente que conseguiu. Cada missão do Dez Minutinhos tem essas três coisas, só que fora da tela.</p>
+<h2>Ele grita. Ele briga. Ele chora. E você devolve.</h2>
+<p class="lead">Amanhã, tudo de novo. E nas férias é o dia inteiro. O celular ganha sempre porque do outro lado não tem nada. Não é falta de pulso, mãe. É falta do que colocar no lugar.</p>
+<p class="chama">O celular dá três coisas para ele. Cada missão também dá:</p>
 <ul class="tres">
 <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#e5432d" stroke="#2a1e35" stroke-width="2.5"/></svg><h3>Sabe o que fazer</h3><p>A regra tem uma ou duas frases.</p></li>
 <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 5h30v30H5z" fill="#0f8b8d" stroke="#2a1e35" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Vê quanto falta</h3><p>A missão inteira cabe em uma página.</p></li>
@@ -69,16 +70,16 @@ details{border-bottom:2px solid var(--ink)}summary{padding:18px 40px 18px 0;font
 </section>
 
 <section class="band pink kits" id="kits">
-<h2>Escolha o seu kit</h2>
+<h2>Pare de só tirar. Troque.</h2>
 <p class="lead">Você paga uma vez só e recebe no e-mail. Dá para começar ainda hoje.</p>
 <div class="grade">
-<div class="plano top"><span class="selo">Mais completo</span><h3>Kit Completo</h3><div class="preco"><small>R$</small> 37,90</div><p>Uma missão para cada dia das férias, e ainda sobra. Sai a 63 centavos por missão.</p>
+<div class="plano top"><span class="selo">Mais completo</span><h3>Kit Completo</h3><div class="preco"><small>R$</small> 37,90</div><p>60 desafios prontos para a hora em que ele pedir o celular. Sai a 63 centavos cada.</p>
 <div class="mini"><img class="folha" loading="lazy" src="img/capa.webp" alt="Capa do Kit Completo" width="744" height="1053"><img class="folha" loading="lazy" src="img/plano.webp" alt="Plano de 30 dias" width="744" height="1053"><img class="folha" loading="lazy" src="img/medalhas.webp" alt="Medalhas para recortar" width="744" height="1053"></div>
 <ul><li>60 missões, do nível 1 ao 3</li><li>Plano de 30 dias para a criança pintar</li><li>Seis medalhas e um certificado</li><li>Guia de como usar e gabarito</li></ul>
-<a class="btn" data-plano="completo" href="checkout.html?plano=completo">Quero o Kit Completo</a></div>
+<a class="btn" data-plano="completo" href="https://zuckpay.com.br/checkout/dez-minutinhos-kit-completo">Quero o Kit Completo agora</a></div>
 <div class="plano"><h3>Kit Essencial</h3><div class="preco"><small>R$</small> 19,90</div><p>Para testar aí na sua casa.</p>
 <ul><li>30 missões, do nível 1 ao 3</li><li>Guia de como usar e gabarito</li></ul>
-<a class="btn alt" data-plano="essencial" href="checkout.html?plano=essencial">Quero o Essencial</a></div>
+<a class="btn alt" data-plano="essencial" href="https://zuckpay.com.br/checkout/dez-minutinhos-kit-essencial">Quero o Essencial</a></div>
 </div>
 </section>
 
@@ -103,7 +104,7 @@ details{border-bottom:2px solid var(--ink)}summary{padding:18px 40px 18px 0;font
 </section>
 
 <section class="band teal gar" data-onda="#ffffff">
-<h2>Não gostou? Devolvemos o seu dinheiro.</h2>
+<h2>Teste por 7 dias. Não gostou? Devolvemos tudo.</h2>
 <p class="lead">Você tem 7 dias a partir da compra para pedir o valor todo de volta, sem explicar o motivo.</p>
 </section>
 
@@ -115,12 +116,17 @@ details{border-bottom:2px solid var(--ink)}summary{padding:18px 40px 18px 0;font
 <details><summary>Preciso de impressora em casa?</summary><p>Não. Você pode imprimir em uma papelaria ou lan house.</p></details>
 <details><summary>Como eu pago?</summary><p>Por Pix, na página de pagamento da ZuckPay.</p></details>
 </div>
-<div class="fim"><a class="btn" href="#kits">Escolher o meu kit</a></div>
+</section>
+
+<section class="band fecha">
+<h2>Amanhã ele vai pedir o celular de novo.</h2>
+<p class="lead">Você vai devolver ou vai ter um desafio pronto?</p>
+<a class="btn" href="#kits">Quero o meu kit</a>
 </section>
 
 <footer class="band rodape"><p><b>Dez Minutinhos</b></p><nav><a href="termos.html">Termos e reembolso</a><a href="privacidade.html">Privacidade</a></nav><p data-lista=". " data-fim="."><span data-item="empresa">Responsável: <span data-dado="empresa"></span></span><span data-item="documento">Documento: <span data-dado="documento"></span></span><span data-item="endereco">Endereço: <span data-dado="endereco"></span></span><span data-item="email">Suporte: <span data-dado="email"></span></span></p><p style="margin-top:12px">Material recreativo e educativo. Não substitui avaliação ou acompanhamento profissional. Este site não é afiliado ao Facebook nem à Meta.</p></footer>
 
-<div class="barra" id="barra"><b>Kit Completo R$&nbsp;37,90</b><a class="btn" data-plano="completo" href="checkout.html?plano=completo">Quero começar</a></div>
+<div class="barra" id="barra"><b>Kit Completo R$&nbsp;37,90</b><a class="btn" data-plano="completo" href="https://zuckpay.com.br/checkout/dez-minutinhos-kit-completo">Quero começar</a></div>
 
 <script src="assets/config.js"></script><script src="assets/app.js"></script><script src="assets/mundo.js"></script>
 <script>
