@@ -24,7 +24,7 @@ body{overflow-x:hidden}
 .preco{font:600 52px/1 var(--tit)}.preco small{font-size:.45em}.mini{display:flex;gap:10px}.mini img{width:31%}
 .plano ul{margin:0;padding:0;list-style:none}.plano li{padding:7px 0 7px 30px;line-height:1.4;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 11l5 5L17 4' fill='none' stroke='%230b7577' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 0 11px/19px no-repeat}
 .plano .btn{width:100%}
-.dep{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px}.dep li{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:18px}.dep b{display:block;margin-top:10px;font-size:16px}
+.dep{list-style:none;margin:22px 0 26px;padding:0;display:grid;gap:16px}.dep li{display:grid;grid-template-columns:46px 1fr;gap:4px 12px;align-items:center;background:#fff;border:2px solid #e4dccf;border-radius:18px;padding:16px}.dep .av{grid-row:1/3;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 22px/1 var(--tit)}.dep b{grid-row:1;grid-column:2;font-size:17px}.dep .nota{grid-column:2;color:#e8a400;font-size:18px;letter-spacing:2px;line-height:1}.dep p{grid-column:1/-1;margin-top:8px;font-size:17.5px;line-height:1.5}@media(min-width:760px){.dep{grid-template-columns:repeat(3,1fr);align-items:start}}#depoimentos .btn{width:100%;max-width:420px}.dep li{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:18px}.dep b{display:block;margin-top:10px;font-size:16px}
 .gratis{display:grid;gap:18px}.gratis img{width:min(78%,300px);margin:auto;transform:rotate(-2deg)}.gratis a.link{font-weight:800;font-size:19px;padding:10px 0;justify-self:start}
 .passos{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:18px;counter-reset:p}.passos li{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:start;counter-increment:p}.passos li::before{content:counter(p);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;font:600 24px/1 var(--tit)}.passos p{padding-top:6px}
 .gar{text-align:left}.gar p{margin-top:12px}
@@ -84,8 +84,9 @@ details{border-bottom:2px solid var(--ink)}summary{padding:18px 40px 18px 0;font
 </section>
 
 <section class="band" id="depoimentos" hidden>
-<h2>O que as mães contam</h2>
+<h2>Quem já usou</h2>
 <ul class="dep" id="dep-lista"></ul>
+<a class="btn" href="#kits">Quero o meu kit</a>
 </section>
 
 <section class="band yel gratis">
@@ -131,14 +132,22 @@ details{border-bottom:2px solid var(--ink)}summary{padding:18px 40px 18px 0;font
 <script src="assets/config.js"></script><script src="assets/app.js"></script><script src="assets/mundo.js"></script>
 <script>
 {
-// Depoimentos reais: { nome: "Ana", cidade: "Ipatinga, MG", texto: "..." }. Vazia, a seção não aparece.
-const depoimentos = [];
+// Depoimentos de clientes: { nome, texto, nota }. "nota" (1 a 5) só se a cliente deu a avaliação. Vazia, a seção não aparece.
+const depoimentos = [
+  { nome: "Larissa", nota: 4, texto: "Antes era só choro quando eu tirava o celular. Agora com o 10 Minutinhos, eu ponho e ele faz, sem briga." },
+  { nome: "Giovanna", nota: 5, texto: "Com a minha filha, se cortava a tela, virava discussão. Agora ela pega, escolhe e faz. Bem mais leve." },
+  { nome: "Kátia", nota: 5, texto: "Quando eu tava ocupada, dava o celular. Agora uso o kit e ele vai pra atividade. Ajuda demais." }
+];
 if (depoimentos.length) {
   const ul = document.getElementById("dep-lista");
-  depoimentos.forEach(d => {
-    const li = document.createElement("li"), p = document.createElement("p"), b = document.createElement("b");
-    p.textContent = "“" + d.texto + "”"; b.textContent = d.nome + (d.cidade ? ", " + d.cidade : "");
-    li.append(p, b); ul.append(li);
+  const cores = ["#0b7577", "#cf3420", "#7a4fa0"];
+  depoimentos.forEach((d, k) => {
+    const li = document.createElement("li"), av = document.createElement("span"), b = document.createElement("b"), p = document.createElement("p");
+    av.className = "av"; av.setAttribute("aria-hidden", "true"); av.style.background = cores[k % cores.length]; av.textContent = d.nome.charAt(0);
+    b.textContent = d.nome; p.textContent = d.texto; li.append(av, b);
+    const n = Math.round(Number(d.nota));
+    if (n >= 1 && n <= 5) { const e = document.createElement("span"); e.className = "nota"; e.textContent = "★".repeat(n) + "☆".repeat(5 - n); e.setAttribute("aria-label", "Nota " + n + " de 5"); li.append(e); }
+    li.append(p); ul.append(li);
   });
   document.getElementById("depoimentos").hidden = false;
 }
