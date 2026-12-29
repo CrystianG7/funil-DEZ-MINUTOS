@@ -33,7 +33,9 @@ details{border-bottom:2px solid var(--ink)}summary{padding:18px 40px 18px 0;font
 .barra{position:fixed;z-index:5;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;box-shadow:0 -4px 20px #2a1e3530;transform:translateY(110%);transition:transform .25s;visibility:hidden}.barra.on{transform:none;visibility:visible}
 .barra b{font:600 17px/1.2 var(--tit)}.barra .btn{min-height:50px;padding:8px 18px;font-size:19px;box-shadow:0 4px 0 var(--ink);flex:none}
 .rodape{padding-bottom:110px}
-@media(min-width:760px){.tres{grid-template-columns:repeat(3,1fr)}.kits .grade{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}.gratis{grid-template-columns:1fr 1fr;align-items:center}}
+@media(min-width:760px){.tres{grid-template-columns:repeat(3,1fr)}.kits .grade{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;align-items:stretch}.gratis{grid-template-columns:1fr 1fr;align-items:center}}
+.kits .plano{min-width:0}.kits .plano .btn{margin-top:auto}
+@media(max-width:759px){.kits .grade{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}.kits .plano{gap:8px;margin-top:20px;padding:14px 10px;border-radius:18px}.kits .plano h3{margin:4px 0 0;font-size:19px}.kits .preco{font-size:34px}.kits .plano p{font-size:14.5px;line-height:1.35}.kits .plano li{padding:4px 0 4px 21px;font-size:14px;line-height:1.3;background-size:15px;background-position:0 7px}.kits .selo{padding:2px 9px;font-size:12px}.kits .mini{gap:4px}.kits .plano .btn{min-height:50px;padding:8px 6px;font-size:16px;border-radius:14px}}
 </style>
 
 <div class="faixa"><p>Férias: ou você coloca algo no lugar, ou o celular vence de novo.</p></div>
@@ -42,7 +44,7 @@ details{border-bottom:2px solid var(--ink)}summary{padding:18px 40px 18px 0;font
 <h1>Tirou o celular? Começou o grito.</h1>
 <p class="lead">Só tirar não resolve. Coloque um desafio no lugar: missões de foco de dez minutos, para crianças de 5 a 10 anos.</p>
 <div class="leque"><img class="folha" src="img/labirinto.webp" alt="Missão de labirinto" width="744" height="1053"><img class="folha" src="img/sudoku.webp" alt="Missão de sudoku de formas" width="744" height="1053"><img class="folha" src="img/caca.webp" alt="Missão de caça ao símbolo" width="744" height="1053"></div>
-<a class="btn" data-plano="essencial" href="https://zuckpay.com.br/checkout/dez-minutinhos-kit-essencial">Quero virar esse jogo</a>
+<a class="btn" href="#kits">Quero virar esse jogo</a>
 <p class="peq">A partir de R$&nbsp;19,90 no Pix. Garantia de 7 dias.</p>
 </header>
 
@@ -73,13 +75,13 @@ details{border-bottom:2px solid var(--ink)}summary{padding:18px 40px 18px 0;font
 <h2>Pare de só tirar. Troque.</h2>
 <p class="lead">Você paga uma vez só e recebe no e-mail. Dá para começar ainda hoje.</p>
 <div class="grade">
+<div class="plano"><h3>Kit Essencial</h3><div class="preco"><small>R$</small> 19,90</div><p>Para testar aí na sua casa.</p>
+<ul><li>30 missões, do nível 1 ao 3</li><li>Guia de como usar e gabarito</li></ul>
+<a class="btn alt" data-plano="essencial" href="https://zuckpay.com.br/checkout/dez-minutinhos-kit-essencial">Quero o Essencial</a></div>
 <div class="plano top"><span class="selo">Mais completo</span><h3>Kit Completo</h3><div class="preco"><small>R$</small> 37,90</div><p>60 desafios prontos para a hora em que ele pedir o celular. Sai a 63 centavos cada.</p>
 <div class="mini"><img class="folha" loading="lazy" src="img/capa.webp" alt="Capa do Kit Completo" width="744" height="1053"><img class="folha" loading="lazy" src="img/plano.webp" alt="Plano de 30 dias" width="744" height="1053"><img class="folha" loading="lazy" src="img/medalhas.webp" alt="Medalhas para recortar" width="744" height="1053"></div>
 <ul><li>60 missões, do nível 1 ao 3</li><li>Plano de 30 dias para a criança pintar</li><li>Seis medalhas e um certificado</li><li>Guia de como usar e gabarito</li></ul>
 <a class="btn" data-plano="completo" href="https://zuckpay.com.br/checkout/dez-minutinhos-kit-completo">Quero o Kit Completo agora</a></div>
-<div class="plano"><h3>Kit Essencial</h3><div class="preco"><small>R$</small> 19,90</div><p>Para testar aí na sua casa.</p>
-<ul><li>30 missões, do nível 1 ao 3</li><li>Guia de como usar e gabarito</li></ul>
-<a class="btn alt" data-plano="essencial" href="https://zuckpay.com.br/checkout/dez-minutinhos-kit-essencial">Quero o Essencial</a></div>
 </div>
 </section>
 
