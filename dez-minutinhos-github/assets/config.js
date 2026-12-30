@@ -1,12 +1,13 @@
-/* ÚNICO ARQUIVO QUE VOCÊ PRECISA EDITAR
-   Enquanto os links estiverem vazios, os botões abrem o checkout de simulação. */
+/* ÚNICO ARQUIVO QUE VOCÊ PRECISA EDITAR */
 window.CONFIG = {
-  checkoutEssencial: "https://zuckpay.com.br/checkout/dez-minutinhos-kit-essencial",   // link do checkout do Kit Essencial (Kiwify, Hotmart, Cakto...)
-  checkoutCompleto: "https://zuckpay.com.br/checkout/dez-minutinhos-kit-completo",    // link do checkout do Kit Completo
-  aceitarUpsell: "",       // link de compra do Volume 2 (ou use o botão de 1 clique da plataforma)
-  metaPixelId: "",         // só os números do pixel
-  email: "suportedezminutinhos@gmail.com",               // e-mail de suporte
-  empresa: "",             // nome ou razão social
-  documento: "CNPJ 37.177.905/0001-41",           // CNPJ ou CPF
-  endereco: ""             // endereço de contato
+  // links de pagamento (começam com https://). Vazio = o botão só simula a compra.
+  checkout2790: "",     // produto principal a R$ 27,90
+  checkout1990: "",     // o mesmo produto a R$ 19,90 (teste de preço)
+  checkoutCompleto: "", // upsell: Kit Completo, R$ 17,90
+  checkoutViagem: "",   // downsell: Kit Viagem, R$ 12,90
+
+  metaPixelId: "",      // só os números do pixel
+  empresa: "",          // nome ou razão social
+  documento: "CNPJ 37.177.905/0001-41",        // CPF ou CNPJ
+  email: "suportedezminutinhos@gmail.com"             // e-mail de suporte
 };
